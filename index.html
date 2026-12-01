@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Escola & Agenda">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Escola & Agenda</title>
+<style>
+html,body{margin:0;height:100%;background:#f2f2f7}
+iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:0}
+.msg{font:17px/1.45 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;max-width:440px;margin:20vh auto 0;padding:0 24px;color:rgba(60,60,67,.75)}
+.msg h1{font-size:28px;line-height:1.15;color:#000;margin:0 0 10px;letter-spacing:-.02em}
+@media (prefers-color-scheme: dark){
+  html,body{background:#000}
+  .msg{color:rgba(235,235,245,.7)}
+  .msg h1{color:#fff}
+}
+</style>
+</head>
+<body>
+<div class="msg" id="msg" hidden>
+  <h1>Escola &amp; Agenda</h1>
+  <p>Este endereço precisa da chave de acesso. Abre o link completo, que termina com # seguido da chave.</p>
+</div>
+<script>
+(function () {
+  var APP = 'https://script.google.com/macros/s/AKfycbx9uBkeVS-aOKm9obhyFC6FvGg8ZGMDXrjVstpCYyjEGBZpwUUHTTejco2gUFx8gR7TiQ/exec';
+  var k = (location.hash || '').replace(/^#/, '');
+  try {
+    if (k) localStorage.setItem('escola-agenda-chave', k);
+    else k = localStorage.getItem('escola-agenda-chave') || '';
+  } catch (e) {}
+  if (!/^[a-f0-9]{32}$/.test(k)) { document.getElementById('msg').hidden = false; return; }
+  var f = document.createElement('iframe');
+  f.src = APP + '?k=' + encodeURIComponent(k);
+  f.title = 'Escola & Agenda';
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
